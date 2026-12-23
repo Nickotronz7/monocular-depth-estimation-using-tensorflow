@@ -21,7 +21,7 @@ Keras `Sequential` network defined in `IA.ipynb`:
 
 The Dense 128 layer was added to the notebook in the last commit before the benchmark files, and `my_model.tflite` was last exported before that change. The shipped `.tflite` therefore has the head without the 128 layer (Dense 512 and 256), and its file size matches that layout. Re-running the notebook and exporting again produces the version with three dense layers.
 
-Training setup: Adam (learning rate 1e-4), mean squared error, batch size 32, 100 epochs, images loaded with `image_dataset_from_directory` using a training set and a validation split. The dataset is a set of outdoor-scene images with depth values; it is not included, and the paths in the notebook point to the author's machine.
+Training setup: Adam (learning rate 1e-4), mean squared error, batch size 32, 100 epochs, images loaded with `image_dataset_from_directory` using a training set and a validation split. The data comes from the outdoor scenes of [DIODE](https://diode-dataset.org/) (Dense Indoor and Outdoor DEpth). The dataset is not included in this repository, and the paths in the notebook point to the author's machine.
 
 ## Raspberry Pi benchmark
 
