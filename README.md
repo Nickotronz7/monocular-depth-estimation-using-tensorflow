@@ -16,8 +16,10 @@ Keras `Sequential` network defined in `IA.ipynb`:
 | Stage | Layers |
 |---|---|
 | Feature extraction | 4 x (Conv2D 3x3 + MaxPooling 2x2), with 32, 64, 128 and 256 filters, ReLU |
-| Head | Flatten, then Dense 512, 256 and 128 (ReLU), each followed by Dropout 0.5 |
+| Head | Flatten, then Dense 512, 256 and 128 (ReLU), each followed by Dropout 0.5 (see the note below about the 128 layer) |
 | Output | Dense 1, linear |
+
+The Dense 128 layer was added to the notebook in the last commit before the benchmark files, and `my_model.tflite` was last exported before that change. The shipped `.tflite` therefore has the head without the 128 layer (Dense 512 and 256), and its file size matches that layout. Re-running the notebook and exporting again produces the version with three dense layers.
 
 Training setup: Adam (learning rate 1e-4), mean squared error, batch size 32, 100 epochs, images loaded with `image_dataset_from_directory` using a training set and a validation split. The dataset is a set of outdoor-scene images with depth values; it is not included, and the paths in the notebook point to the author's machine.
 
@@ -30,7 +32,7 @@ Training setup: Adam (learning rate 1e-4), mean squared error, batch size 32, 10
 | Inference time, mean of 10 images | 0.275 s (0.269 to 0.287 s) | 0.039 s (0.038 to 0.040 s) |
 | Peak process memory, mean | about 258 MiB | about 591 MiB |
 
-The predicted values agree between the two devices on all ten images (for example 3.5787 on `pics/1.png`), which confirms that the converted model behaves the same on the Pi. The Pi is about 7 times slower per image, and its process uses less memory because it loads the lightweight TFLite runtime instead of full TensorFlow. The PC figure also includes TensorFlow itself, so it is not a like-for-like model-size comparison.
+The predicted values agree between the two devices on all ten images (for example 3.5787 on `pics/1.png`), which confirms that the converted model behaves the same on the Pi. The Pi is about 7 times slower per image, and its process uses less memory, most likely because it loads the lightweight TFLite runtime instead of full TensorFlow. The PC figure also includes TensorFlow itself, so it is not a like-for-like model-size comparison.
 
 ## Repository layout
 
